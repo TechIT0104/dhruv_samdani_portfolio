@@ -35,6 +35,22 @@ export const ArrowDownIcon = (p) => (
     <polyline points="19 12 12 19 5 12" />
   </svg>
 )
+export const CodeforcesIcon = (p) => (
+  <svg {...base} {...p} fill="currentColor" stroke="none">
+    <rect x="2"    y="14" width="5" height="8" rx="0.5" />
+    <rect x="9.5"  y="8"  width="5" height="14" rx="0.5" />
+    <rect x="17"   y="2"  width="5" height="20" rx="0.5" />
+  </svg>
+)
+export const CodeChefIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3 2v7c0 1.1.9 2 2 2 1.1 0 2-.9 2-2V2" />
+    <line x1="7"  y1="2"  x2="7"  y2="22" />
+    <line x1="3"  y1="2"  x2="3"  y2="8"  />
+    <path d="M17 2v4a3 3 0 0 0 6 0V2" />
+    <line x1="17" y1="22" x2="17" y2="11" />
+  </svg>
+)
 export const ExternalIcon = (p) => (
   <svg {...base} {...p}>
     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />

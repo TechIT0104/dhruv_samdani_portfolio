@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { profile, socials } from '../data'
 import { Section, Chapter } from './ui'
-import { GitHubIcon, LinkedInIcon, CodeIcon, MailIcon } from './icons'
+import { GitHubIcon, LinkedInIcon, CodeIcon, MailIcon, CodeforcesIcon, CodeChefIcon } from './icons'
 
 export default function Contact() {
   return (
@@ -44,6 +44,8 @@ export default function Contact() {
             [socials.github, GitHubIcon, 'GitHub'],
             [socials.linkedin, LinkedInIcon, 'LinkedIn'],
             [socials.leetcode, CodeIcon, 'LeetCode'],
+            [socials.codeforces, CodeforcesIcon, 'Codeforces'],
+            [socials.codechef, CodeChefIcon, 'CodeChef'],
             [`mailto:${profile.email}`, MailIcon, 'Email'],
           ].map(([href, Icon, label]) => (
             <a

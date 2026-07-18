@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { profile, socials } from '../data'
 import { Tilt } from './ui'
-import { GitHubIcon, LinkedInIcon, CodeIcon, MailIcon, DownloadIcon, ArrowDownIcon } from './icons'
+import { GitHubIcon, LinkedInIcon, CodeIcon, MailIcon, DownloadIcon, ArrowDownIcon, CodeforcesIcon, CodeChefIcon } from './icons'
 
 function useTypewriter(words, speed = 85, pause = 1500) {
   const [text, setText] = useState('')
@@ -104,6 +104,8 @@ export default function Hero() {
               [socials.github, GitHubIcon, 'GitHub'],
               [socials.linkedin, LinkedInIcon, 'LinkedIn'],
               [socials.leetcode, CodeIcon, 'LeetCode'],
+              [socials.codeforces, CodeforcesIcon, 'Codeforces'],
+              [socials.codechef, CodeChefIcon, 'CodeChef'],
               [`mailto:${profile.email}`, MailIcon, 'Email'],
             ].map(([href, Icon, label]) => (
               <a
