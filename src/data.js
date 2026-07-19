@@ -249,7 +249,7 @@ export const achievements = [
     group: 'Competitive Programming',
     items: [
       'LeetCode Knight — rating 1915; 237 / 28,244 in Weekly Contest 455 (top 1%).',
-      'Codeforces Specialist — rating 1582; handle TechIT010604.',
+      'Codeforces Expert — rating 1664; 968th in Round 1107 (Div. 3); handle TechIT010604.',
       'CodeChef — 3-star, rating 1681; 618 / 18,797 in Starters 193D.',
       '700+ problems solved across LeetCode, Codeforces, CodeChef and other platforms.',
     ],
