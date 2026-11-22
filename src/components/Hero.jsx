@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { profile, socials } from '../data'
-import { Tilt, WaveLayer, Ship, EASE } from './ui'
+import { Tilt, WaveLayer, Ship, Flourish, Tall, EASE } from './ui'
 import { GitHubIcon, LinkedInIcon, CodeIcon, MailIcon, DownloadIcon, ArrowDownIcon, CodeforcesIcon, CodeChefIcon } from './icons'
 
 function useTypewriter(words, speed = 85, pause = 1500) {
@@ -77,32 +77,6 @@ function Gull({ className = '', delay = 0 }) {
 const INK = '#4a382e'
 /* Crop of the square headshot that centres the face. */
 const CROP = { width: '125%', left: '-25%', top: '-10%' }
-
-/* Scroll flourish beside the name (mirrored for the right side). */
-function Flourish({ flip = false }) {
-  return (
-    <svg viewBox="0 0 24 100" className={`h-full w-[5cqw] shrink-0 ${flip ? '-scale-x-100' : ''}`} aria-hidden="true">
-      <path
-        d="M19 5C10 1 5 11 11 15c4 3 8-1 5-4M11 15c-5 6-2 19 0 27 1 4-3 7-7 8 4 1 8 4 7 8-2 8-5 21 0 27M11 85c3-3 8 1 5 4-3 4-10 2-9-3M7 86c1 7 8 11 12 9"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
-
-/* Text stretched upward into the tall, condensed poster look. */
-function Tall({ children, size, stretch = 1.3, className = '' }) {
-  return (
-    <span className={`block leading-none ${className}`} style={{ fontSize: `${size}cqw`, height: `${size * 0.74 * stretch}cqw` }}>
-      <span className="inline-block origin-top" style={{ transform: `scaleY(${stretch})` }}>
-        {children}
-      </span>
-    </span>
-  )
-}
 
 function PosterNail({ left }) {
   return (

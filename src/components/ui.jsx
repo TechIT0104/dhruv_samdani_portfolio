@@ -328,3 +328,30 @@ export function Stamp({ children, color = 'blood', className = '', delay = 0.4, 
     </motion.span>
   )
 }
+
+/* ---- Classic wanted-poster pieces (hero poster + Most Wanted wall) ---- */
+/* Scroll flourish beside the name (mirrored for the right side). */
+export function Flourish({ flip = false }) {
+  return (
+    <svg viewBox="0 0 24 100" className={`h-full w-[5cqw] shrink-0 ${flip ? '-scale-x-100' : ''}`} aria-hidden="true">
+      <path
+        d="M19 5C10 1 5 11 11 15c4 3 8-1 5-4M11 15c-5 6-2 19 0 27 1 4-3 7-7 8 4 1 8 4 7 8-2 8-5 21 0 27M11 85c3-3 8 1 5 4-3 4-10 2-9-3M7 86c1 7 8 11 12 9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+/* Text stretched upward into the tall, condensed poster look. */
+export function Tall({ children, size, stretch = 1.3, className = '' }) {
+  return (
+    <span className={`block leading-none ${className}`} style={{ fontSize: `${size}cqw`, height: `${size * 0.74 * stretch}cqw` }}>
+      <span className="inline-block origin-top" style={{ transform: `scaleY(${stretch})` }}>
+        {children}
+      </span>
+    </span>
+  )
+}

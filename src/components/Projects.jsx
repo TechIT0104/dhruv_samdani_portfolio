@@ -1,7 +1,7 @@
 import { forwardRef, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { projects } from '../data'
-import { Section, Chapter, Nail, Ship, accent, EASE } from './ui'
+import { Section, Chapter, Nail, Ship, Flourish, Tall, accent, EASE } from './ui'
 import { GitHubIcon, ExternalIcon } from './icons'
 import { useMedia } from '../hooks'
 
@@ -16,8 +16,15 @@ const TILT = [-2.2, 1.6, -1.2, 2]
 
 /* ======================= Most Wanted: the poster wall ======================= */
 
+/* A bounty poster in the same classic style as the hero poster: dark border,
+   flat beige paper, tall WANTED, a framed "picture" holding the headline
+   figure, the project's name between flourishes, and MARINE at the foot.
+   Sizes are in cqw (1% of the card's width). */
+const POSTER_INK = '#4a382e'
+
 function WantedCard({ p, i, onOpen }) {
   const rot = TILT[i % TILT.length]
+  const fs = (cqw) => ({ fontSize: `${cqw}cqw` })
   return (
     <motion.article
       initial={{ opacity: 0, y: 80, rotate: rot * 4 }}
@@ -25,48 +32,66 @@ function WantedCard({ p, i, onOpen }) {
       viewport={{ once: true, amount: 0.2 }}
       whileHover={{ rotate: 0, y: -10 }}
       transition={{ type: 'spring', stiffness: 150, damping: 15 }}
-      style={{ transformOrigin: '50% 2%' }}
-      className="keep-base relative w-[18.5rem] shrink-0 snap-center sm:w-[21rem] lg:w-[22.5rem] [filter:drop-shadow(0_20px_16px_rgba(40,22,8,0.4))_drop-shadow(0_3px_3px_rgba(40,22,8,0.3))]"
+      style={{ transformOrigin: '50% 2%', color: POSTER_INK }}
+      className="keep-base relative w-[18.5rem] shrink-0 snap-center [container-type:inline-size] sm:w-[21rem] lg:w-[22.5rem]"
     >
-      <Nail className="absolute left-1/2 top-2.5 z-20 -translate-x-1/2" />
-      <div className="torn aged-paper paper-folds flex flex-col px-6 pb-5 pt-7">
-        <div className="flex items-baseline justify-between font-fell text-[0.72rem] tracking-[0.25em] text-[#3a2614]/75">
-          <span>No. {String(i + 1).padStart(2, '0')}</span>
-          <span>Most Wanted</span>
-        </div>
-        <h3 className="ink-print mt-1 text-center font-poster text-[3rem] leading-none tracking-[0.03em]">WANTED</h3>
-        <p className="mt-2 border-y-[3px] border-double border-[#3a2614] py-1 text-center font-fell text-[0.8rem] tracking-[0.18em]">{p.wanted.kicker}</p>
-        <p className="ink-print mt-3 text-center font-poster text-[1.75rem] leading-[1.05]">{p.title}</p>
+      <Nail className="absolute left-1/2 top-[1.2cqw] z-20 -translate-x-1/2" />
+      <div className="bg-[#4a382e] p-[2.4cqw] shadow-[0_5cqw_6cqw_-2cqw_rgba(30,16,6,0.55)]">
+        <div className="relative flex flex-col items-center overflow-hidden bg-[#ebdbbf] px-[6cqw] pb-[4cqw] pt-[3.4cqw]">
+          <div className="grain pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-multiply" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_6cqw_rgba(120,84,50,0.25)]" aria-hidden="true" />
+          <div className="poster-moon pointer-events-none absolute inset-0" aria-hidden="true" />
 
-        <div className="mt-4 border-[3px] border-[#3a2614] p-[4px]">
-          <div className="border border-[#3a2614]/70 px-3 py-2.5 text-center">
-            <p className="font-fell text-[0.68rem] tracking-[0.35em] text-[#3a2614]/70">Bounty</p>
-            <p className="ink-print font-poster text-[2.6rem] leading-none text-[#8e1b1b]">{p.wanted.bounty}</p>
-            <p className="mt-1 font-fellit text-sm italic">{p.wanted.note}</p>
+          <h3 className="relative text-center font-poster tracking-[0.02em]">
+            <Tall size={21.5} stretch={1.32}>WANTED</Tall>
+          </h3>
+
+          {/* the "picture": the headline figure, framed like a mugshot */}
+          <div className="relative mt-[3.4cqw] flex w-[88%] flex-col items-center justify-center border-[0.6cqw] bg-[#e3cfae] px-[3cqw] py-[5cqw] text-center" style={{ borderColor: POSTER_INK }}>
+            <p className="font-oldstd font-bold uppercase tracking-[0.14em] opacity-80" style={fs(3.4)}>
+              {p.wanted.kicker}
+            </p>
+            <p className="mt-[2cqw] whitespace-nowrap font-poster text-[#8e1b1b]">
+              <Tall size={19} stretch={1.25}>{p.wanted.bounty}</Tall>
+            </p>
+            <p className="mt-[3.4cqw] font-fellit italic leading-tight" style={fs(4.6)}>
+              {p.wanted.note}
+            </p>
           </div>
-        </div>
 
-        <p className="mt-4 font-fellit text-[15px] leading-snug">{p.summary}</p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {p.stack.slice(0, 4).map((t) => (
-            <span key={t} className="rounded-full border border-[#3a2614]/60 bg-[#f6e8c6]/70 px-2 py-0.5 text-[11px] font-semibold">
-              {t}
+          {/* the name between scroll flourishes */}
+          <div className="relative mt-[4cqw] flex w-full items-stretch gap-[1.5cqw]">
+            <Flourish />
+            <div className="min-w-0 flex-1 text-center">
+              <p className="font-poster uppercase leading-[0.95] tracking-[0.01em]" style={fs(p.title.length > 14 ? 7.6 : 10)}>
+                {p.title}
+              </p>
+              <p className="mt-[1.6cqw] font-oldstd font-bold uppercase leading-tight tracking-[0.05em] opacity-80" style={fs(2.9)}>
+                {p.subtitle}
+              </p>
+            </div>
+            <Flourish flip />
+          </div>
+
+          <p className="relative mt-[3.4cqw] font-oldstd leading-snug" style={fs(4.1)}>
+            {p.summary}
+          </p>
+
+          <div className="relative mt-[4cqw] flex w-full items-end justify-between gap-[3cqw] border-t-[0.4cqw] border-dotted pt-[3cqw]" style={{ borderColor: 'rgba(74,56,46,0.45)' }}>
+            <div className="flex flex-col items-start gap-[1.4cqw] font-oldstd font-bold uppercase tracking-[0.08em]" style={fs(3.6)}>
+              <button type="button" onClick={() => onOpen(p.id)} className="underline decoration-[#8e1b1b] decoration-2 underline-offset-4 transition-colors hover:text-[#8e1b1b]">
+                Read the log ↓
+              </button>
+              {p.repo && (
+                <a href={p.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-[#8e1b1b]">
+                  <GitHubIcon width={14} height={14} /> Code
+                </a>
+              )}
+            </div>
+            <span className="font-poster tracking-[0.02em]">
+              <Tall size={8.6} stretch={1.28}>MARINE</Tall>
             </span>
-          ))}
-        </div>
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-dashed border-[#3a2614]/50 pt-3">
-          <button
-            type="button"
-            onClick={() => onOpen(p.id)}
-            className="font-fell text-[0.95rem] tracking-[0.12em] underline decoration-[#8e1b1b] decoration-2 underline-offset-4 transition-colors hover:text-[#8e1b1b]"
-          >
-            Read the log ↓
-          </button>
-          {p.repo && (
-            <a href={p.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-fell text-[0.95rem] tracking-[0.1em] transition-colors hover:text-[#8e1b1b]">
-              <GitHubIcon width={15} height={15} /> Code
-            </a>
-          )}
+          </div>
         </div>
       </div>
       {p.pending && (
@@ -75,7 +100,7 @@ function WantedCard({ p, i, onOpen }) {
           whileInView={{ opacity: 1, scale: 1, rotate: 9 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, type: 'spring', stiffness: 360, damping: 16 }}
-          className="pointer-events-none absolute -right-3 top-7 z-10"
+          className="pointer-events-none absolute -right-3 -top-3 z-30"
         >
           <div className="stamp-ink rounded-md border-[3px] border-[#b3122b] bg-[#f3e4bf]/80 px-2 py-0.5 font-fell text-[12px] tracking-[0.12em] text-[#b3122b] [box-shadow:inset_0_0_0_2px_#f3e4bf,inset_0_0_0_4px_#b3122b]">
             Final results awaited
