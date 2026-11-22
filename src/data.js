@@ -18,8 +18,6 @@ export const profile = {
   name: 'Dhruv Samdani',
   epithet: 'The Grand Line Engineer',
   crew: 'Applied ML · Competitive Programming · Backend & Systems',
-  // Bounty on the hero WANTED poster, in berries (a nod to the batch of 2027).
-  bounty: '2,027,000,000',
   roles: [
     'Software Engineer',
     'ML Engineer',

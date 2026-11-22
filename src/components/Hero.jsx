@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { profile, socials } from '../data'
 import { Tilt, WaveLayer, Ship, EASE } from './ui'
-import paperUrl from '../assets/poster-paper.webp'
-import shadowUrl from '../assets/poster-shadow.webp'
 import { GitHubIcon, LinkedInIcon, CodeIcon, MailIcon, DownloadIcon, ArrowDownIcon, CodeforcesIcon, CodeChefIcon } from './icons'
 
 function useTypewriter(words, speed = 85, pause = 1500) {
@@ -72,23 +70,36 @@ function Gull({ className = '', delay = 0 }) {
 }
 
 /* ---- The WANTED poster ------------------------------------------------------
-   Printed on a generated sheet of aged, folded, torn paper
-   (scripts/make_poster_paper.py -> poster-paper.webp, 900 x 1242). Every size
-   is in container units (cqw = 1% of the poster's width), so the poster scales
-   as one piece; the sheet is 138cqw tall. */
-const SHEET_H = (1242 / 900) * 100 // cqw
-const INK = '#2b1a0c'
-/* Crop of the square headshot that centres the face: the image is drawn
-   118% wide and shifted so the face sits on the photo's upper third. */
+   Laid out like the classic bounty poster: dark border, flat beige paper,
+   a tall WANTED, a big framed photo, the name between scroll flourishes, and
+   the fine print beside MARINE. Every size is in container units (cqw = 1% of
+   the poster's width), so it scales as one piece. */
+const INK = '#4a382e'
+/* Crop of the square headshot that centres the face. */
 const CROP = { width: '125%', left: '-25%', top: '-10%' }
 
-function Berry() {
-  // the berry sign: a B struck through by two vertical bars
+/* Scroll flourish beside the name (mirrored for the right side). */
+function Flourish({ flip = false }) {
   return (
-    <span className="relative mr-[0.08em] inline-block">
-      B
-      <span className="absolute -bottom-[0.06em] -top-[0.08em] left-[31%] w-[0.065em] bg-current" />
-      <span className="absolute -bottom-[0.06em] -top-[0.08em] left-[55%] w-[0.065em] bg-current" />
+    <svg viewBox="0 0 24 100" className={`h-full w-[5cqw] shrink-0 ${flip ? '-scale-x-100' : ''}`} aria-hidden="true">
+      <path
+        d="M19 5C10 1 5 11 11 15c4 3 8-1 5-4M11 15c-5 6-2 19 0 27 1 4-3 7-7 8 4 1 8 4 7 8-2 8-5 21 0 27M11 85c3-3 8 1 5 4-3 4-10 2-9-3M7 86c1 7 8 11 12 9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+/* Text stretched upward into the tall, condensed poster look. */
+function Tall({ children, size, stretch = 1.3, className = '' }) {
+  return (
+    <span className={`block leading-none ${className}`} style={{ fontSize: `${size}cqw`, height: `${size * 0.74 * stretch}cqw` }}>
+      <span className="inline-block origin-top" style={{ transform: `scaleY(${stretch})` }}>
+        {children}
+      </span>
     </span>
   )
 }
@@ -97,8 +108,8 @@ function PosterNail({ left }) {
   return (
     <span
       aria-hidden="true"
-      className="absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#e2dccd,#7a7164_45%,#2a2520_80%)] shadow-[0_0.5cqw_0.6cqw_rgba(0,0,0,0.55),0_0_0_0.25cqw_rgba(30,20,10,0.5)]"
-      style={{ left, top: `${0.042 * SHEET_H}cqw`, width: '3.6cqw', height: '3.6cqw' }}
+      className="absolute top-[1.6cqw] z-20 h-[3.4cqw] w-[3.4cqw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#e2dccd,#7a7164_45%,#2a2520_80%)] shadow-[0_0.5cqw_0.6cqw_rgba(0,0,0,0.55)]"
+      style={{ left }}
     />
   )
 }
@@ -109,84 +120,69 @@ function WantedPoster() {
   const fs = (cqw) => ({ fontSize: `${cqw}cqw` })
   return (
     <div className="keep-base relative [container-type:inline-size]" style={{ color: INK }}>
-      {/* soft shadow on the wall, pre-blurred (no runtime filter) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bg-[length:100%_100%]"
-        style={{ backgroundImage: `url(${shadowUrl})`, left: '-12cqw', top: '-12cqw', width: '124cqw', height: `${SHEET_H + 24}cqw` }}
-      />
-      <PosterNail left="8.5cqw" />
-      <PosterNail left="91.5cqw" />
+      <PosterNail left="4.5cqw" />
+      <PosterNail left="95.5cqw" />
+      {/* dark border, then the paper */}
+      <div className="bg-[#4a382e] p-[2.4cqw] shadow-[0_3cqw_5cqw_-1cqw_rgba(30,16,6,0.55)]">
+        <div className="relative flex flex-col items-center overflow-hidden bg-[#ebdbbf] px-[6cqw] pb-[3.4cqw] pt-[3cqw]">
+          <div className="grain pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-multiply" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_6cqw_rgba(120,84,50,0.25)]" aria-hidden="true" />
+          {/* moonlight wash in Gear 5 */}
+          <div className="poster-moon pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div
-        className="relative flex flex-col items-center bg-[length:100%_100%] px-[7.5cqw] pt-[9cqw]"
-        style={{ backgroundImage: `url(${paperUrl})`, height: `${SHEET_H}cqw` }}
-      >
-        {/* moonlight wash in Gear 5 */}
-        <div className="poster-moon pointer-events-none absolute inset-0" aria-hidden="true" />
+          <h2 className="relative text-center font-poster tracking-[0.02em]">
+            <Tall size={21.5} stretch={1.32}>WANTED</Tall>
+          </h2>
 
-        <h2 className="ink-print relative font-poster leading-[0.8] tracking-[0.035em] mix-blend-multiply" style={fs(21.5)}>
-          WANTED
-        </h2>
-
-        {/* the photo, printed into the sheet */}
-        <div className="relative mt-[2.6cqw] w-full border-[0.9cqw] p-[0.8cqw] mix-blend-multiply" style={{ borderColor: INK }}>
-          <div className="relative overflow-hidden border-[0.35cqw]" style={{ borderColor: INK, height: '47cqw' }}>
-            {photoOk ? (
-              <img
-                src={profile.photo}
-                alt={profile.name}
-                onError={() => setPhotoOk(false)}
-                className="absolute max-w-none [filter:sepia(0.38)_saturate(0.8)_contrast(1.08)_brightness(1.02)]"
-                style={CROP}
-              />
-            ) : (
-              <div className="grid h-full w-full place-items-center font-poster" style={fs(16)}>
-                DS
-              </div>
-            )}
-            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_7cqw_rgba(70,40,12,0.45)]" />
+          <div className="relative mt-[3.4cqw] w-[86%] border-[0.45cqw] mix-blend-multiply" style={{ borderColor: INK, height: '58cqw' }}>
+            <div className="absolute inset-0 overflow-hidden">
+              {photoOk ? (
+                <img
+                  src={profile.photo}
+                  alt={profile.name}
+                  onError={() => setPhotoOk(false)}
+                  className="absolute max-w-none [filter:sepia(0.3)_saturate(0.85)_contrast(1.05)]"
+                  style={CROP}
+                />
+              ) : (
+                <div className="grid h-full w-full place-items-center font-poster" style={fs(16)}>
+                  DS
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        <p className="relative mt-[2.4cqw] whitespace-nowrap font-oldstd font-bold leading-none tracking-[0.14em] mix-blend-multiply" style={fs(6.4)}>
-          DEAD OR ALIVE
-        </p>
+          {/* name and specialties between scroll flourishes */}
+          <div className="relative mt-[4cqw] flex w-full items-stretch gap-[1.5cqw]">
+            <Flourish />
+            <div className="min-w-0 flex-1 text-center">
+              <Tall size={9.4} stretch={1.7} className="whitespace-nowrap font-poster tracking-[0.01em]">
+                {profile.name.toUpperCase().replace(' ', '·')}
+              </Tall>
+              <ul className="mt-[2.6cqw] grid grid-cols-3 items-center">
+                {skills.map((sk, i) => (
+                  <li
+                    key={sk}
+                    className={`px-[0.8cqw] font-oldstd font-bold uppercase leading-[1.15] tracking-[0.03em] ${i > 0 ? 'border-l-[0.3cqw]' : ''}`}
+                    style={{ ...fs(2.55), borderColor: 'rgba(74,56,46,0.5)' }}
+                  >
+                    {sk}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Flourish flip />
+          </div>
 
-        <p className="ink-print relative mt-[1.6cqw] whitespace-nowrap font-poster leading-none tracking-[0.03em] mix-blend-multiply" style={fs(11.2)}>
-          {profile.name.toUpperCase()}
-        </p>
-
-        <p className="relative mt-[0.6cqw] whitespace-nowrap font-oldstd font-bold leading-none tracking-[0.01em] mix-blend-multiply" style={fs(10.2)}>
-          <Berry />
-          {profile.bounty}
-          <span className="ml-[0.06em]">-</span>
-        </p>
-
-        <div className="relative mt-[2.4cqw] w-full border-y-[0.55cqw] border-double py-[1.2cqw] mix-blend-multiply" style={{ borderColor: INK }}>
-          <p className="text-center font-fellit italic leading-none opacity-80" style={fs(2.9)}>
-            wanted for
-          </p>
-          <ul className="mt-[1cqw] grid grid-cols-3 items-center">
-            {skills.map((sk, i) => (
-              <li
-                key={sk}
-                className={`px-[1cqw] text-center font-oldstd font-bold uppercase leading-[1.12] tracking-[0.04em] ${i > 0 ? 'border-l-[0.3cqw]' : ''}`}
-                style={{ ...fs(3.05), borderColor: 'rgba(43,26,12,0.55)' }}
-              >
-                {sk}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="relative mb-[5.2cqw] mt-auto flex w-full items-end justify-between mix-blend-multiply">
-          <span className="font-fell tracking-[0.16em] opacity-75" style={fs(2.7)}>
-            No. 2027 · IIIT Allahabad
-          </span>
-          <span className="font-poster leading-none tracking-[0.12em]" style={fs(4.6)}>
-            MARINE
-          </span>
+          <div className="relative mt-[3.6cqw] flex w-full items-end justify-between gap-[3cqw]">
+            <p className="max-w-[62%] font-oldstd font-bold uppercase leading-[1.25] tracking-[0.02em]" style={fs(1.85)}>
+              Last sighted shipping ML models and low-latency C++ systems across the Grand Line. IIIT Allahabad, batch of 2027.
+              Approach with a job offer.
+            </p>
+            <span className="font-poster tracking-[0.02em]">
+              <Tall size={8.6} stretch={1.28}>MARINE</Tall>
+            </span>
+          </div>
         </div>
       </div>
     </div>
