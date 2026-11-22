@@ -2,9 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Gears (themes) -------------------------------------------------------
+   Every colour is an RGB triplet consumed by Tailwind as rgb(var(--x) / a).
+   Base = sunlit parchment. Gear 5 = moonlit night in white and violet.
+   .keep-base pins a subtree to the Base palette (physical paper: posters,
+   newspaper, pinned notes, polaroids). .keep-dark keeps a dark card dark. */
+:root,
+.keep-base,
+.keep-dark {
+  --paper: 244 232 204;
+  --ink: 26 20 16;
+  --parchment: 244 232 204;
+  --parch2: 236 220 182;
+  --parch3: 227 207 158;
+  --cream: 251 244 226;
+  --butter: 255 243 196;
+  --abyss: 26 20 16;
+  --blood: 215 38 61;
+  --gold: 245 179 1;
+  --ocean: 31 127 181;
+  --hero: 46 111 176;
+  --pow: 255 210 63;
+  --leaf: 58 143 91;
+  --shade: 26 20 16;
+  --title-stroke: 26 20 16;
+  --title-shadow: 26 20 16;
+  --sea-1: 31 127 181;
+  --sea-2: 46 111 176;
+  --sea-3: 26 20 16;
+  --foam: 251 244 226;
+  --cloud: 251 244 226;
+  --glass: 216 236 246;
+  --chart-base: 31 127 181;
+  --chart-ours: 215 38 61;
+}
+
+[data-gear='gear5'] {
+  --paper: 20 13 38;
+  --ink: 240 234 255;
+  --parchment: 30 21 56;
+  --parch2: 39 28 72;
+  --parch3: 51 38 90;
+  --cream: 36 25 67;
+  --butter: 59 42 106;
+  --abyss: 12 8 25;
+  --blood: 232 53 95;
+  --gold: 255 197 61;
+  --ocean: 116 87 240;
+  --hero: 99 102 241;
+  --pow: 255 216 77;
+  --leaf: 74 222 128;
+  --shade: 124 92 255;
+  --title-stroke: 12 8 25;
+  --title-shadow: 124 92 255;
+  --sea-1: 91 63 209;
+  --sea-2: 124 92 255;
+  --sea-3: 12 8 25;
+  --foam: 255 255 255;
+  --cloud: 255 255 255;
+  --glass: 58 42 112;
+  --chart-base: 74 148 220;
+  --chart-ours: 233 74 104;
+  color-scheme: dark;
+}
+/* a dark card stays dark in Gear 5, outlined in moonlight */
+[data-gear='gear5'] .keep-dark {
+  --ink: 12 8 25;
+  --shade: 124 92 255;
+}
+[data-gear='gear5'] .keep-dark.border-ink {
+  border-color: rgb(240 234 255 / 0.85);
+}
+
 :root {
-  --ink: #1a1410;
-  --paper: #f4e8cc;
+  --sepia-ink: #3a2614;
+
+  /* Procedural paper textures (SVG fractal noise, tiled). */
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-poster: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .21 0 0 0 0 .07 0 0 0 1.1 -.33'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .91 0 0 0 0 .8 0 0 0 .6 -.24'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .82 0 0 0 0 1 0 0 0 .34 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .32' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .08 0 0 0 0 .02 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --stamp-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 * {
@@ -17,34 +96,60 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
   font-family: 'Outfit', system-ui, sans-serif;
-  /* Aged-paper wash + faint halftone grain so nothing ever looks "flat dark". */
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(245, 179, 1, 0.18), transparent 42%),
-    radial-gradient(circle at 85% 8%, rgba(31, 127, 181, 0.16), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(215, 38, 61, 0.12), transparent 55%),
-    radial-gradient(rgba(26, 20, 16, 0.06) 1px, transparent 1.4px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 9px 9px;
-  background-attachment: fixed;
+  /* An old portolan sea chart: paper grain over wind roses, rhumb lines, islands
+     and sea names (src/assets/chart.svg, a seamless tile). Both layers scroll
+     with the page, so the compositor can scroll without repainting. */
+  background-image: var(--grain-light), url('./assets/chart.svg');
+  background-size: 220px 220px, 1600px 2000px;
+  background-position: 0 0, 50% 0;
   overflow-x: hidden;
+}
+/* Warm washes of light, pinned to the viewport on their own composited layer
+   (a fixed *element*, never background-attachment: fixed, which repaints the
+   whole page on every scroll frame). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -50;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(245, 179, 1, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 8%, rgba(31, 127, 181, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(215, 38, 61, 0.1), transparent 55%);
+}
+[data-gear='gear5'] body {
+  background-image: var(--grain-night), url('./assets/chart-night.svg');
+}
+[data-gear='gear5'] body::before {
+  background:
+    radial-gradient(circle at 82% 4%, rgba(255, 255, 255, 0.12), transparent 32%),
+    radial-gradient(circle at 10% 28%, rgba(124, 92, 255, 0.22), transparent 46%),
+    radial-gradient(circle at 72% 92%, rgba(232, 53, 95, 0.12), transparent 52%);
+}
+@media (max-width: 640px) {
+  body {
+    background-size: 220px 220px, 960px 1200px;
+  }
 }
 
 /* ---- Selection + scrollbar in-theme ---- */
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
 }
 ::-webkit-scrollbar {
   width: 12px;
 }
 ::-webkit-scrollbar-track {
-  background: #e3cf9e;
+  background: rgb(var(--parch3));
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--ink);
-  border: 3px solid #e3cf9e;
+  background: rgb(var(--ink));
+  border: 3px solid rgb(var(--parch3));
   border-radius: 999px;
 }
 
@@ -54,12 +159,12 @@ body {
     @apply relative rounded-[14px] border-[3px] border-ink bg-parchment shadow-comiclg;
   }
   .panel-white {
-    @apply relative rounded-[14px] border-[3px] border-ink bg-[#fbf4e2] shadow-comiclg;
+    @apply relative rounded-[14px] border-[3px] border-ink bg-cream shadow-comiclg;
   }
 
   /* Ink chip / tag */
   .ink-chip {
-    @apply inline-flex items-center rounded-full border-2 border-ink bg-[#fbf4e2] px-3 py-1 text-sm font-semibold;
+    @apply inline-flex items-center rounded-full border-2 border-ink bg-cream px-3 py-1 text-sm font-semibold;
   }
 
   /* Button — comic press */
@@ -71,48 +176,203 @@ body {
   .comic-title {
     font-family: 'Bangers', cursive;
     letter-spacing: 0.04em;
-    -webkit-text-stroke: 2px var(--ink);
-    text-shadow: 4px 4px 0 var(--ink);
+    -webkit-text-stroke: 2px rgb(var(--title-stroke));
+    text-shadow: 4px 4px 0 rgb(var(--title-shadow));
   }
 
   .section-label {
     font-family: 'Anton', sans-serif;
     letter-spacing: 0.06em;
   }
+
+  /* ---- Old print: aged paper, folds, rough ink, rubber stamps ---- */
+  .aged-paper {
+    background-color: #e9d4a3;
+    background-image:
+      var(--grain-poster),
+      radial-gradient(ellipse 38% 28% at 22% 18%, rgba(140, 86, 30, 0.22), transparent 70%),
+      radial-gradient(circle at 84% 64%, rgba(120, 70, 22, 0.18), transparent 26%),
+      radial-gradient(circle at 26% 84%, rgba(110, 62, 18, 0.14), transparent 22%),
+      radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(96, 54, 16, 0.5) 100%);
+    background-size: 260px 260px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    color: var(--sepia-ink);
+  }
+  .paper-folds {
+    position: relative;
+  }
+  .paper-folds::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent calc(50% - 2px), rgba(80, 45, 15, 0.16) calc(50% - 1px), rgba(255, 248, 228, 0.32) 50%, transparent calc(50% + 2px)),
+      linear-gradient(180deg, transparent calc(34% - 2px), rgba(80, 45, 15, 0.14) calc(34% - 1px), rgba(255, 248, 228, 0.28) 34%, transparent calc(34% + 2px)),
+      linear-gradient(180deg, transparent calc(68% - 2px), rgba(80, 45, 15, 0.12) calc(68% - 1px), rgba(255, 248, 228, 0.24) 68%, transparent calc(68% + 2px));
+  }
+  .ink-print {
+    filter: url(#ink-rough);
+  }
+  .stamp-ink {
+    -webkit-mask-image: var(--stamp-mask);
+    mask-image: var(--stamp-mask);
+    -webkit-mask-size: 160px 160px;
+    mask-size: 160px 160px;
+  }
+
+  /* Weathered wooden notice board. */
+  .wood-board {
+    background-color: #7a4b27;
+    background-image:
+      var(--grain-wood),
+      repeating-linear-gradient(180deg, transparent 0 128px, rgba(28, 14, 4, 0.55) 128px 131px, rgba(255, 210, 150, 0.1) 131px 133px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 25%, rgba(0, 0, 0, 0.08) 60%, transparent 85%, rgba(0, 0, 0, 0.15));
+    background-size: 600px 300px, 100% 100%, 100% 100%;
+    box-shadow: inset 0 0 70px rgba(20, 10, 2, 0.55);
+  }
+}
+
+/* ---- Sea, rope and flow animations ---- */
+@keyframes wave {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes wave-rev {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes flowx {
+  to { transform: translateX(18px); }
+}
+@keyframes flowy {
+  to { transform: translateY(14px); }
+}
+/* Marching dashes between pipeline steps. The dashes slide on a pseudo-element
+   (a composited transform) instead of animating background-position, which
+   would repaint every frame. */
+.flow-x,
+.flow-y {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.flow-x::before,
+.flow-y::before {
+  content: '';
+  position: absolute;
+}
+.flow-x::before {
+  inset: 0 0 0 -18px;
+  background-image: repeating-linear-gradient(90deg, rgb(var(--ink)) 0 10px, transparent 10px 18px);
+  animation: flowx 0.7s linear infinite;
+}
+.flow-y::before {
+  inset: -14px 0 0 0;
+  background-image: repeating-linear-gradient(180deg, rgb(var(--ink)) 0 8px, transparent 8px 14px);
+  animation: flowy 0.7s linear infinite;
+}
+
+/* ---- Hero sun: a warm sun by day; in Gear 5 a white "sun god" whose glow
+   beats like a drum (ba-dum ... ba-dum). ---- */
+.hero-sun {
+  border: 3px solid rgb(var(--ink) / 0.7);
+  background: radial-gradient(circle at 50% 38%, #ffe08a, #f5b301 55%, #e98a00);
+  box-shadow: 0 0 0 12px rgba(245, 179, 1, 0.12);
+}
+[data-gear='gear5'] .hero-sun {
+  border-color: rgba(255, 255, 255, 0.92);
+  background: radial-gradient(circle at 50% 40%, #ffffff, #f4efff 42%, #cdbdff 78%, #9e85ff);
+  box-shadow: 0 0 60px 16px rgba(200, 182, 255, 0.35), 0 0 150px 60px rgba(124, 92, 255, 0.22);
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(12px); }
+}
+@keyframes heartbeat {
+  0%, 30%, 60%, 100% { transform: scale(1); }
+  12%, 42% { transform: scale(1.045); }
+}
+[data-gear='gear5'] .sunrays {
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0) 0deg 7deg, rgba(255, 255, 255, 0.11) 7deg 10deg);
+}
+/* the poster is still paper in Gear 5, lit by the moon */
+.poster-moon {
+  opacity: 0;
+}
+[data-gear='gear5'] .poster-moon {
+  opacity: 1;
+  background: linear-gradient(172deg, rgba(170, 150, 255, 0.18), rgba(40, 24, 80, 0.2));
+  mix-blend-mode: multiply;
+}
+[data-gear='gear5'] .hero-hi {
+  color: #ffffff;
+}
+
+/* ---- Gear 5: rubbery, bouncy toon physics on the things you touch ---- */
+[data-gear='gear5'] .btn-comic:hover,
+[data-gear='gear5'] .boing:hover {
+  animation: boing 0.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+@keyframes boing {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.12, 0.88); }
+  50% { transform: scale(0.94, 1.07); }
+  70% { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+/* Gear switch: the new gear spreads out of the switch as a circle (see gear.js). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Respect the OS "reduce motion" setting: keep the page, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @layer utilities {
-  /* Halftone dot field (for behind panels / hero). */
-  .halftone {
-    background-image: radial-gradient(var(--ink) 1.4px, transparent 1.6px);
-    background-size: 12px 12px;
-    opacity: 0.12;
+  /* Paper grain overlays. */
+  .grain {
+    background-image: var(--grain-poster);
+    background-size: 260px 260px;
   }
-  .halftone-gold {
-    background-image: radial-gradient(#f5b301 2px, transparent 2.4px);
-    background-size: 14px 14px;
-  }
-  .halftone-blue {
-    background-image: radial-gradient(#2e6fb0 2px, transparent 2.4px);
-    background-size: 14px 14px;
+  .grain-dark {
+    background-image: var(--grain-dark);
+    background-size: 220px 220px;
   }
 
-  /* Comic "speed lines" burst — radial repeating wedges. */
-  .speedlines {
-    background: repeating-conic-gradient(
-      from 0deg,
-      rgba(26, 20, 16, 0.0) 0deg 3deg,
-      rgba(26, 20, 16, 0.16) 3deg 4deg
-    );
-    -webkit-mask-image: radial-gradient(circle, transparent 30%, #000 72%);
-    mask-image: radial-gradient(circle, transparent 30%, #000 72%);
+  /* Warm sun rays that fade out from the centre. */
+  .sunrays {
+    background: repeating-conic-gradient(from 0deg, rgba(233, 138, 0, 0) 0deg 7deg, rgba(214, 120, 0, 0.17) 7deg 10deg);
+    -webkit-mask-image: radial-gradient(circle, #000 16%, transparent 60%);
+    mask-image: radial-gradient(circle, #000 16%, transparent 60%);
   }
 
   .text-stroke-ink {
-    -webkit-text-stroke: 1.5px var(--ink);
+    -webkit-text-stroke: 1.5px rgb(var(--ink));
   }
 
-  /* Torn / rough paper edge for the wanted poster */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Torn / rough paper edge for posters */
   .torn {
     clip-path: polygon(
       0% 2%, 4% 0%, 12% 2%, 22% 0%, 33% 2%, 44% 0%, 56% 2%, 67% 0%, 78% 2%,

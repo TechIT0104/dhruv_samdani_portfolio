@@ -6,15 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Dhruv Samdani — Software & ML Engineer. A Grand Line adventure: backend, distributed systems, and ML, told in comic-book style."
+      content="Dhruv Samdani, software and ML engineer at IIIT Allahabad. AIR 44 of 32,000+ teams in the Amazon ML Challenge 2026, a B.Tech thesis on when to ask the LLM, and a low-latency C++ matching engine, told as a Grand Line voyage."
     />
+    <meta name="theme-color" content="#f4e8cc" />
     <title>Dhruv Samdani — Software Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Outfit:wght@400;500;600;700;800&family=Special+Elite&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      /* Pick the gear (theme) before first paint: saved choice, else the OS setting. */
+      ;(function () {
+        var g = 'base'
+        try {
+          g = localStorage.getItem('gear') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'gear5' : 'base')
+        } catch (e) {}
+        if (g !== 'gear5') g = 'base'
+        document.documentElement.dataset.gear = g
+        if (g === 'gear5') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#140d26')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
