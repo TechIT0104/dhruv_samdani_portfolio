@@ -33,6 +33,7 @@ function Polaroid({ g, i, onOpen, onBroken }) {
           alt={g.caption}
           loading="lazy"
           onError={onBroken}
+          style={g.pos ? { objectPosition: g.pos } : undefined}
           className="h-full w-full object-cover transition-transform duration-700 [filter:saturate(0.92)_contrast(1.04)] group-hover:scale-110"
         />
       </span>

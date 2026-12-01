@@ -565,15 +565,14 @@ export const certifications = [
 ]
 
 export const gallery = [
-  { src: asset('images/gallery/g0-eternal.jpg'), caption: 'Winners, Eternal Hackathon 2026 (team CosmicBlunder)' },
+  { src: asset('images/gallery/g0-eternal.jpg'), caption: 'Winner, Eternal Hackathon' },
   { src: asset('images/gallery/g1.jpg'), caption: 'Speaking at Model UN' },
   { src: asset('images/gallery/g2.jpg'), caption: 'Model UN, in committee' },
   { src: asset('images/gallery/g3.jpg'), caption: 'On the main stage' },
-  { src: asset('images/gallery/g4.jpg'), caption: "Hosting Effervescence'25" },
+  { src: asset('images/gallery/g4.jpg'), caption: "Hosting Effervescence'25", pos: '55% 12%' },
   { src: asset('images/gallery/g5.jpg'), caption: 'Anchoring an event' },
   { src: asset('images/gallery/g6.jpg'), caption: 'Performing on stage' },
   { src: asset('images/gallery/g7.jpg'), caption: 'Addressing the audience' },
-  { src: asset('images/gallery/g8.jpg'), caption: 'A crowd of thousands' },
 ]
 
 // Exposed for small UI bits (e.g. the ribbon) that mention pending results.
