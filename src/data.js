@@ -565,6 +565,7 @@ export const certifications = [
 ]
 
 export const gallery = [
+  { src: asset('images/gallery/g0-eternal.jpg'), caption: 'Winners, Eternal Hackathon 2026 (team CosmicBlunder)' },
   { src: asset('images/gallery/g1.jpg'), caption: 'Speaking at Model UN' },
   { src: asset('images/gallery/g2.jpg'), caption: 'Model UN, in committee' },
   { src: asset('images/gallery/g3.jpg'), caption: 'On the main stage' },
