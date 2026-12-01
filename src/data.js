@@ -7,11 +7,11 @@ const asset = (p) => `${import.meta.env.BASE_URL}${p}`
 // ---- Results still coming in: edit these two settings and every section updates ----
 // Eternal Hackathon: once the final results are out, set `final: true` and put the
 // final standing in `place` (for example 'Top 3', 'Runner-up' or 'Winner').
-const ETERNAL = { place: 'Top 3', teams: 56, final: false }
+const ETERNAL = { place: 'Winner', teams: 56, final: true }
 // Research paper: replace null with the publication URL once it is out.
 const PAPER_URL = null
 
-const eternalLine = `${ETERNAL.place} of ${ETERNAL.teams} teams`
+const eternalLine = `${ETERNAL.place} among ${ETERNAL.teams} teams`
 const eternalNote = ETERNAL.final ? '' : ' Final results are due Monday.'
 
 export const profile = {
@@ -191,7 +191,7 @@ export const voyage = [
   {
     when: 'Nov 2026',
     sea: 'New World',
-    title: `${ETERNAL.place} of ${ETERNAL.teams} at Eternal`,
+    title: `${ETERNAL.place} among ${ETERNAL.teams} teams at Eternal`,
     text: `DropSync at the Eternal Hackathon.${eternalNote}`,
     highlight: true,
     pending: !ETERNAL.final,
@@ -302,7 +302,7 @@ export const projects = [
     tags: ['competition', 'fullstack'],
     badge: `${ETERNAL.place} / ${ETERNAL.teams}`,
     pending: !ETERNAL.final,
-    wanted: { kicker: 'Eternal Hackathon 2026', bounty: ETERNAL.place, note: `of ${ETERNAL.teams} teams` },
+    wanted: { kicker: 'Eternal Hackathon 2026', bounty: ETERNAL.place, note: `among ${ETERNAL.teams} teams` },
     summary:
       'Learns every building\'s rider gate and handover rule from GPS traces, then times one "come down now" nudge so rider and customer meet at once.',
     loot: [`${ETERNAL.place} / ${ETERNAL.teams}`, '6.8 → 3.4 min', '94% gate precision'],
@@ -484,7 +484,7 @@ export const projects = [
 // Trophy room — headline numbers above the bounty board. `to` counts up; `text` is shown as-is.
 export const trophies = [
   { to: 44, prefix: 'AIR ', label: 'Amazon ML Challenge 2026', note: 'of 32,000+ teams' },
-  { text: ETERNAL.place, label: 'Eternal Hackathon 2026', note: `of ${ETERNAL.teams} teams`, pending: !ETERNAL.final },
+  { text: ETERNAL.place, label: 'Eternal Hackathon 2026', note: `among ${ETERNAL.teams} teams`, pending: !ETERNAL.final },
   { to: 1827, label: 'Codeforces', note: 'Expert, max rating' },
   { to: 1996, label: 'LeetCode', note: 'Knight' },
   { to: 4071, prefix: 'AIR ', label: 'JEE Mains', note: 'top 0.5%' },
